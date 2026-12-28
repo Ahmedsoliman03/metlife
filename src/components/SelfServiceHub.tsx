@@ -27,6 +27,7 @@ import {
 import { METLIFE_ASSETS } from "@/lib/assets";
 import { fetchMedicalProviders } from "@/lib/metlife-api";
 import type { MedicalProvider } from "@/types/metlife";
+import { CustomSelect } from "@/components/CustomSelect";
 
 export type SelfServiceTab =
   | "providers"
@@ -210,7 +211,7 @@ export function SelfServiceHub({
         </div>
 
         {/* Panel Body */}
-        <div className="mt-6 overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
+        <div className="mt-6 rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
           <AnimatePresence mode="wait">
             {/* 1. MEDICAL PROVIDER FINDER */}
             {tab === "providers" && (
@@ -302,20 +303,27 @@ export function SelfServiceHub({
                     />
                   </div>
                   <div className="sm:col-span-5">
-                    <select
+                    <CustomSelect
                       value={governorate}
-                      onChange={(e) => setGovernorate(e.target.value)}
-                      className="w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink focus:border-metlife-blue focus:bg-white focus:outline-none"
-                    >
-                      <option value="">
-                        {locale === "ar" ? "كل المحافظات" : "All Governorates"}
-                      </option>
-                      {EGYPT_GOVERNORATES.map((gov) => (
-                        <option key={gov} value={gov}>
-                          {gov}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={setGovernorate}
+                      icon={<MapPin className="h-4 w-4" />}
+                      ariaLabel={
+                        locale === "ar" ? "اختر المحافظة" : "Select Governorate"
+                      }
+                      options={[
+                        {
+                          value: "",
+                          label:
+                            locale === "ar"
+                              ? "كل المحافظات"
+                              : "All Governorates",
+                        },
+                        ...EGYPT_GOVERNORATES.map((gov) => ({
+                          value: gov,
+                          label: gov,
+                        })),
+                      ]}
+                    />
                   </div>
                 </div>
 

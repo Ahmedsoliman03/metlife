@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import { m } from "framer-motion";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Send, ShieldCheck } from "lucide-react";
 import { useAppContext } from "@/components/Providers";
 import { submitLeadRequest } from "@/lib/metlife-api";
+import { CustomSelect } from "@/components/CustomSelect";
 
 export function LetsConnectSection() {
   const { locale } = useAppContext();
@@ -217,32 +218,45 @@ export function LetsConnectSection() {
                   <label className="block text-xs font-bold text-ink/75">
                     {locale === "ar" ? "البرنامج المهتم به" : "Area of Interest"}
                   </label>
-                  <select
+                  <CustomSelect
                     value={interest}
-                    onChange={(e) => setInterest(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm focus:border-metlife-blue focus:bg-white focus:outline-none"
-                  >
-                    <option value="savings">
-                      {locale === "ar"
-                        ? "الادخار والاستثمار (Indexa / IWB / Super Saver)"
-                        : "Savings & Investment (Indexa / IWB / Super Saver)"}
-                    </option>
-                    <option value="life">
-                      {locale === "ar"
-                        ? "تأمين الحياة (New Term Plans)"
-                        : "Life Protection (New Term Plans)"}
-                    </option>
-                    <option value="health">
-                      {locale === "ar"
-                        ? "الحوادث والأبناء والرعاية الصحية (أولادنا / الخماسي / إكسترا ميد)"
-                        : "Accident, Child Care & Health (Awladna / El Khomase)"}
-                    </option>
-                    <option value="corporate">
-                      {locale === "ar"
-                        ? "حلول الشركات ومزايا الموظفين"
-                        : "Corporate Employee Benefits & Pension"}
-                    </option>
-                  </select>
+                    onChange={setInterest}
+                    className="mt-1.5"
+                    icon={<ShieldCheck className="h-4 w-4" />}
+                    ariaLabel={
+                      locale === "ar" ? "البرنامج المهتم به" : "Area of Interest"
+                    }
+                    options={[
+                      {
+                        value: "savings",
+                        label:
+                          locale === "ar"
+                            ? "الادخار والاستثمار (Indexa / IWB / Super Saver)"
+                            : "Savings & Investment (Indexa / IWB / Super Saver)",
+                      },
+                      {
+                        value: "life",
+                        label:
+                          locale === "ar"
+                            ? "تأمين الحياة (New Term Plans)"
+                            : "Life Protection (New Term Plans)",
+                      },
+                      {
+                        value: "health",
+                        label:
+                          locale === "ar"
+                            ? "الحوادث والأبناء والرعاية الصحية (أولادنا / الخماسي / إكسترا ميد)"
+                            : "Accident, Child Care & Health (Awladna / El Khomase)",
+                      },
+                      {
+                        value: "corporate",
+                        label:
+                          locale === "ar"
+                            ? "حلول الشركات ومزايا الموظفين"
+                            : "Corporate Employee Benefits & Pension",
+                      },
+                    ]}
+                  />
                 </div>
 
                 <button
