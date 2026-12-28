@@ -121,7 +121,7 @@ export default function WhoWeArePage() {
             ))}
           </div>
 
-          {/* Dedicated Support Channels */}
+          {/* Dedicated Support Channels & Quick Anchors */}
           <div id="leadership" className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="min-w-0 rounded-2xl border border-border bg-white p-6">
               <p className="text-xs font-extrabold text-metlife-blue uppercase">
@@ -149,15 +149,49 @@ export default function WhoWeArePage() {
               </p>
             </div>
 
-            <div id="careers" className="min-w-0 rounded-2xl border border-border bg-white p-6">
+            <div className="min-w-0 rounded-2xl border border-border bg-white p-6">
               <p className="text-xs font-extrabold text-metlife-deep uppercase">
                 {locale === "ar" ? "الموافقات الطبية المسبقة" : "Medical Prior Approval"}
               </p>
-              <p id="stories" className="mt-2 text-base font-bold break-all text-ink">
+              <p className="mt-2 text-base font-bold break-all text-ink">
                 Approval.Requests@metlife.com
               </p>
               <p className="mt-1 text-xs text-ink/65">
                 {locale === "ar" ? "فاكس: 0225170608 - 0227545228" : "Fax: 0225170608 - 0227545228"}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div id="stories" className="min-w-0 rounded-2xl border border-border bg-white p-6">
+              <span className="text-xs font-extrabold tracking-wider text-metlife-blue uppercase">
+                {locale === "ar" ? "قصص تشبه قصتك" : "STORIES LIKE YOURS"}
+              </span>
+              <h3 className="mt-2 text-lg font-bold text-ink">
+                {locale === "ar"
+                  ? "أكثر من 270,000 عميل يثقون في ميت لايف مصر"
+                  : "Over 270,000 Customers Protected Since 1997"}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink/70">
+                {locale === "ar"
+                  ? "من تأمين تعليم الأبناء إلى خطط التقاعد والمزايا الطبية للشركات، نرافق عملاءنا في كل خطوة."
+                  : "From children's education milestones to corporate medical security, we stand behind families and teams across Egypt."}
+              </p>
+            </div>
+
+            <div id="careers" className="min-w-0 rounded-2xl border border-border bg-white p-6">
+              <span className="text-xs font-extrabold tracking-wider text-metlife-teal uppercase">
+                {locale === "ar" ? "الوظائف في ميت لايف" : "CAREERS AT METLIFE EGYPT"}
+              </span>
+              <h3 className="mt-2 text-lg font-bold text-ink">
+                {locale === "ar"
+                  ? "انضم إلى فريق الخبراء والمستشارين"
+                  : "Build Your Career With a 150-Year Global Leader"}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink/70">
+                {locale === "ar"
+                  ? "ابحث عن الفرص المتاحة في المبيعات الاستشارية، الاكتتاب، العمليات، والتحول الرقمي عبر فروعنا الـ 11."
+                  : "Explore opportunities across financial advisory, underwriting, operations, and digital transformation across our 11 branches."}
               </p>
             </div>
           </div>

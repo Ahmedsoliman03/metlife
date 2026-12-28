@@ -48,7 +48,7 @@ export function LetsConnectSection() {
   };
 
   return (
-    <section id="lets-connect" className="metlife-dark-gradient py-14 text-white sm:py-20">
+    <section id="lets-connect" className="metlife-dark-gradient py-10 text-white sm:py-16">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Messaging */}
         <div className="min-w-0 lg:col-span-5">

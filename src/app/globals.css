@@ -48,7 +48,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7.25rem;
   overflow-x: clip;
+}
+
+[id] {
+  scroll-margin-top: 7.25rem;
 }
 
 body {

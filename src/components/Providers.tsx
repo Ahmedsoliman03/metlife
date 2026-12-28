@@ -75,6 +75,23 @@ function getServerLocale(): Locale {
   return "en";
 }
 
+function scrollToHashElement(hash: string, behavior: ScrollBehavior = "smooth") {
+  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  if (!id) return false;
+  const el = document.getElementById(id);
+  if (!el) return false;
+
+  const header = document.querySelector("header");
+  const headerHeight = header ? header.getBoundingClientRect().height : 104;
+  const isSection = el.tagName === "SECTION";
+  const extraGap = isSection ? 4 : 16;
+  const targetTop =
+    el.getBoundingClientRect().top + window.scrollY - (headerHeight + extraGap);
+
+  window.scrollTo({ top: Math.max(0, targetTop), behavior });
+  return true;
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const locale = useSyncExternalStore(
@@ -91,6 +108,61 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const routeMatch = ROUTE_TITLES[pathname] || ROUTE_TITLES["/"];
     document.title = routeMatch[locale];
   }, [locale, pathname]);
+
+  // Deterministic anchor scrolling clearing the sticky header on both mobile & desktop
+  useEffect(() => {
+    let settleTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const runHashScroll = (hash: string, behavior: ScrollBehavior) => {
+      if (!hash) return;
+      requestAnimationFrame(() => {
+        scrollToHashElement(hash, behavior);
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          scrollToHashElement(hash, "auto");
+        }, 260);
+      });
+    };
+
+    if (window.location.hash) {
+      runHashScroll(window.location.hash, "auto");
+    }
+
+    const onHashChange = () => {
+      runHashScroll(window.location.hash, "smooth");
+    };
+
+    const onDocumentClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest("a[href]");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || !href.includes("#")) return;
+      try {
+        const url = new URL(href, window.location.href);
+        if (
+          url.origin === window.location.origin &&
+          url.pathname === window.location.pathname &&
+          url.hash
+        ) {
+          e.preventDefault();
+          if (window.location.hash !== url.hash) {
+            window.history.pushState(null, "", url.hash);
+          }
+          runHashScroll(url.hash, "smooth");
+        }
+      } catch {
+        // ignore invalid hrefs
+      }
+    };
+
+    window.addEventListener("hashchange", onHashChange);
+    document.addEventListener("click", onDocumentClick);
+    return () => {
+      clearTimeout(settleTimer);
+      window.removeEventListener("hashchange", onHashChange);
+      document.removeEventListener("click", onDocumentClick);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

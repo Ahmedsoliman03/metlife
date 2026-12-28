@@ -271,14 +271,15 @@ export function Navbar() {
           )}
         </AnimatePresence>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer (overlay anchored below header so closing never shifts scroll height) */}
         <AnimatePresence>
           {mobileOpen && (
             <m.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden border-t border-border bg-white lg:hidden"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="absolute inset-x-0 top-full z-40 overflow-hidden border-t border-border bg-white shadow-2xl lg:hidden"
             >
               <div className="max-h-[75vh] space-y-4 overflow-y-auto px-4 py-5">
                 {t.nav.map((sec) => (

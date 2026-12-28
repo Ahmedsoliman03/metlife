@@ -23,6 +23,7 @@ import {
   INSURANCE_FORMS,
   MEDICAL_CATEGORIES,
   PAYMENT_CHANNELS,
+  VERIFIED_MEDICAL_PROVIDERS,
 } from "@/data/catalog";
 import { METLIFE_ASSETS } from "@/lib/assets";
 import { fetchMedicalProviders } from "@/lib/metlife-api";
@@ -86,7 +87,9 @@ export function SelfServiceHub({
   const [category, setCategory] = useState<string>("عيادات متلايف");
   const [governorate, setGovernorate] = useState<string>("");
   const [providerQuery, setProviderQuery] = useState<string>("");
-  const [providers, setProviders] = useState<MedicalProvider[]>([]);
+  const [providers, setProviders] = useState<MedicalProvider[]>(() =>
+    VERIFIED_MEDICAL_PROVIDERS.filter((p) => p.category === "عيادات متلايف")
+  );
   const [providerSource, setProviderSource] = useState<"live" | "cached">("cached");
   const [loadingProviders, setLoadingProviders] = useState<boolean>(false);
 
