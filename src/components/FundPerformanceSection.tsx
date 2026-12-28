@@ -94,8 +94,8 @@ export function FundPerformanceSection() {
         </div>
 
         {/* Details Grid */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <div className="rounded-3xl border border-border bg-white p-6 shadow-xs lg:col-span-7">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="min-w-0 rounded-3xl border border-border bg-white p-5 shadow-xs sm:p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 className="text-xl font-bold text-ink">{fund.name[locale]}</h3>
@@ -156,7 +156,7 @@ export function FundPerformanceSection() {
           </div>
 
           {/* Asset Allocation Breakdown */}
-          <div className="flex flex-col justify-between rounded-3xl border border-border bg-surface p-6 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-border bg-surface p-5 sm:p-6 lg:col-span-5">
             <div>
               <div className="flex items-center gap-2 text-sm font-bold text-ink">
                 <PieChart className="h-4 w-4 text-metlife-blue" />

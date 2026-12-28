@@ -76,10 +76,10 @@ export function HeroSection() {
       </div>
 
       {/* Main Content */}
-      <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-20 lg:pb-20">
+      <div className="relative mx-auto max-w-7xl px-4 pt-8 pb-14 sm:px-6 sm:pt-14 sm:pb-18 lg:px-8 lg:pt-20 lg:pb-20">
         {/* Audience Switcher Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex rounded-full border border-white/15 bg-white/10 p-1 backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex max-w-full flex-wrap rounded-full border border-white/15 bg-white/10 p-1 backdrop-blur-md">
             {t.heroSlides.map((item, idx) => {
               const active = idx === activeIndex;
               return (
@@ -87,15 +87,15 @@ export function HeroSection() {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectSlide(idx)}
-                  className={`relative rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-colors sm:text-sm ${
-                    active ? "text-ink" : "text-white/80 hover:text-white"
+                  className={`relative rounded-full px-3 py-1.5 text-xs font-bold tracking-wide transition-colors sm:px-4 sm:text-sm ${
+                    active ? "!text-[#071d35]" : "text-white/85 hover:text-white"
                   }`}
                 >
                   {active && (
                     <m.span
                       layoutId="hero-audience-pill"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-white shadow-sm"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 z-0 rounded-full bg-white shadow-sm"
                     />
                   )}
                   <span className="relative z-10">{item.eyebrow}</span>
@@ -118,16 +118,14 @@ export function HeroSection() {
         </div>
 
         {/* Asymmetric Headline + Interactive Quick Card */}
-        <div className="mt-10 grid items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <m.div
-                key={slide.id + locale}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-              >
+        <div className="mt-8 grid grid-cols-1 items-end gap-8 sm:mt-10 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-7">
+            <m.div
+              key={slide.id + locale}
+              initial={{ opacity: 0.7, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+            >
                 <div className="inline-flex items-center gap-2 rounded-full border border-metlife-green/40 bg-metlife-green/15 px-3.5 py-1 text-xs font-bold text-metlife-green backdrop-blur-sm">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   <span>{slide.eyebrow} · MetLife Egypt</span>
@@ -159,11 +157,10 @@ export function HeroSection() {
                   </a>
                 </div>
               </m.div>
-            </AnimatePresence>
           </div>
 
           {/* Right Quick Digital Action Card (MetLife Signature Gradient Accent) */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl sm:p-6">
               <div className="metlife-gradient-bar mb-4 h-1 w-20 rounded-full" />
               <p className="text-xs font-bold tracking-wider text-metlife-green uppercase">

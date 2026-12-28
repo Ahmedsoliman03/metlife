@@ -159,7 +159,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="border-s border-border ps-6">
+          <div className="col-span-2 border-t border-border pt-6 md:col-span-1 md:border-t-0 md:border-s md:ps-6 md:pt-0">
             <h4 className="text-xs font-extrabold tracking-wider text-metlife-deep uppercase">
               {locale === "ar" ? "خدمات سريعة" : "Quick Services"}
             </h4>
@@ -204,7 +204,7 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             {/* Social Links */}
-            <div className="flex items-center gap-3 text-xs font-bold text-ink/70">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold text-ink/70">
               <a
                 href={METLIFE_ASSETS.social.facebook}
                 target="_blank"
@@ -256,7 +256,7 @@ export function Footer() {
               </button>
 
               {countryOpen && (
-                <div className="absolute right-0 bottom-12 z-30 w-80 rounded-2xl border border-border bg-white p-4 shadow-2xl">
+                <div className="absolute start-0 bottom-12 z-30 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-4 shadow-2xl sm:start-auto sm:end-0">
                   <div className="grid grid-cols-1 gap-3">
                     {GLOBAL_REGIONS.map((grp) => (
                       <div key={grp.region.en}>

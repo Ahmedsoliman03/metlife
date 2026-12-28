@@ -107,9 +107,9 @@ export default function BusinessesPage() {
           {/* OneShield + Wellness Banner */}
           <div
             id="oneshield"
-            className="metlife-dark-gradient grid items-center gap-8 rounded-3xl p-8 text-white lg:grid-cols-12"
+            className="metlife-dark-gradient grid grid-cols-1 items-center gap-8 rounded-3xl p-6 text-white sm:p-8 lg:grid-cols-12"
           >
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               <span className="text-xs font-bold tracking-wider text-metlife-green uppercase">
                 METLIFE ONESHIELD & WELLNESS
               </span>

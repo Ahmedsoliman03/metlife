@@ -48,10 +48,10 @@ export function LetsConnectSection() {
   };
 
   return (
-    <section id="lets-connect" className="metlife-dark-gradient py-16 text-white sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section id="lets-connect" className="metlife-dark-gradient py-14 text-white sm:py-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Messaging */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <div className="metlife-gradient-bar h-1 w-16 rounded-full" />
           <p className="mt-4 text-xs font-extrabold tracking-widest text-metlife-green uppercase">
             {locale === "ar"
@@ -61,19 +61,19 @@ export function LetsConnectSection() {
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold sm:text-4xl">
             {locale === "ar" ? "تواصل معنا" : "Let’s Connect"}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/80">
+          <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
             {locale === "ar"
               ? "نحن هنا لنساعدك على معرفة المزيد عن منتجاتنا وخدماتنا واختيار الخطة الأنسب لك أو لشركتك."
               : "We’d love to help you know more about our products and services and match you with a licensed MetLife Egypt adviser."}
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 text-xs text-white/85">
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3">
+            <div className="min-w-0 rounded-xl border border-white/15 bg-white/10 p-3">
               <p className="font-bold text-metlife-green">19798</p>
               <p className="mt-0.5 text-white/70">
                 {locale === "ar" ? "خدمة عملاء الأفراد" : "Individual Support"}
               </p>
             </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3">
+            <div className="min-w-0 rounded-xl border border-white/15 bg-white/10 p-3">
               <p className="font-bold text-metlife-green">19097</p>
               <p className="mt-0.5 text-white/70">
                 {locale === "ar" ? "الطبي للشركات 24/7" : "Corporate Medical 24/7"}
@@ -83,8 +83,8 @@ export function LetsConnectSection() {
         </div>
 
         {/* Right Interactive Form Card */}
-        <div className="lg:col-span-7">
-          <div className="rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-8">
+        <div className="min-w-0 lg:col-span-7">
+          <div className="w-full rounded-3xl bg-white p-5 text-ink shadow-2xl sm:p-8">
             {referenceId ? (
               <m.div
                 initial={{ opacity: 0, scale: 0.96 }}

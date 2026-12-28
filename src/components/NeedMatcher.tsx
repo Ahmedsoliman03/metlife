@@ -45,9 +45,9 @@ export function NeedMatcher() {
       <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-border bg-white shadow-xl">
         <div className="metlife-gradient-bar h-1.5 w-full" />
 
-        <div className="grid lg:grid-cols-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Guidance Header */}
-          <div className="metlife-dark-gradient flex flex-col justify-between p-7 text-white sm:p-9 lg:col-span-4">
+          <div className="metlife-dark-gradient flex min-w-0 flex-col justify-between p-6 text-white sm:p-9 lg:col-span-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-metlife-green uppercase">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -69,7 +69,7 @@ export function NeedMatcher() {
           </div>
 
           {/* Right Interactive Selector + Matched Plans */}
-          <div className="p-6 sm:p-8 lg:col-span-8">
+          <div className="min-w-0 p-5 sm:p-8 lg:col-span-8">
             <div className="flex flex-wrap gap-2.5">
               {t.sortingHat.intents.map((intent) => {
                 const Icon =

@@ -100,7 +100,7 @@ export function Navbar() {
             : "border-border/50 bg-white/98"
         }`}
       >
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-18 sm:px-6 lg:px-8">
           {/* Logo */}
           <Link
             href="/"
@@ -111,7 +111,7 @@ export function Navbar() {
             <img
               src={METLIFE_ASSETS.logoLocal}
               alt={t.brandName}
-              className="h-9 w-auto"
+              className="h-7 w-auto sm:h-9"
             />
           </Link>
 

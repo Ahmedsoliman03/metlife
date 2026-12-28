@@ -137,11 +137,11 @@ export function ProductShowcase() {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="grid gap-4 p-6 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 p-4 sm:p-6 md:grid-cols-3">
                 {comparePlans.map((p) => (
                   <div
                     key={p.id}
-                    className="flex flex-col justify-between rounded-2xl border border-border bg-white p-5 shadow-2xs"
+                    className="flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-white p-5 shadow-2xs"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
@@ -188,7 +188,7 @@ export function ProductShowcase() {
         </AnimatePresence>
 
         {/* Bento Product Cards Grid */}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visiblePlans.map((plan, idx) => {
             const isCompared = compareIds.includes(plan.id);
             const hasImage = Boolean(plan.imageUrl);
@@ -200,7 +200,7 @@ export function ProductShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.28, delay: Math.min(idx * 0.04, 0.2) }}
-                className={`group flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-metlife-blue/50 hover:shadow-xl ${
+                className={`group flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-border bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-metlife-blue/50 hover:shadow-xl ${
                   hasImage && idx === 0 && filter === "all" ? "sm:col-span-2 lg:col-span-2" : ""
                 }`}
               >

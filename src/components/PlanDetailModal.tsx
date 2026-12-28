@@ -31,7 +31,7 @@ export function PlanDetailModal() {
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-border bg-white shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-border bg-white shadow-2xl"
           >
             <div className="metlife-gradient-bar h-1.5 w-full" />
             <div className="p-6 sm:p-8">
@@ -88,11 +88,11 @@ export function PlanDetailModal() {
                 {selectedPlan.idealFor[locale]}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/#lets-connect"
                   onClick={() => setSelectedPlan(null)}
-                  className="inline-flex flex-1 items-center justify-center rounded-xl bg-metlife-blue px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-metlife-deep"
+                  className="inline-flex w-full items-center justify-center rounded-xl bg-metlife-blue px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-metlife-deep sm:w-auto sm:flex-1"
                 >
                   {locale === "ar" ? "اطلب استشارة مجانية" : "Request Adviser Callback"}
                 </Link>
@@ -100,7 +100,7 @@ export function PlanDetailModal() {
                   href={officialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-4 py-3 text-xs font-bold text-ink/80 transition-colors hover:border-metlife-blue hover:text-metlife-blue"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-white px-4 py-3 text-xs font-bold text-ink/80 transition-colors hover:border-metlife-blue hover:text-metlife-blue sm:w-auto"
                 >
                   <span>{locale === "ar" ? "الصفحة الرسمية" : "Official Page"}</span>
                   <ExternalLink className="h-3.5 w-3.5" />

@@ -211,7 +211,7 @@ export function SelfServiceHub({
         </div>
 
         {/* Panel Body */}
-        <div className="mt-6 rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
+        <div className="mt-6 rounded-3xl border border-border bg-white p-4 shadow-sm sm:p-8">
           <AnimatePresence mode="wait">
             {/* 1. MEDICAL PROVIDER FINDER */}
             {tab === "providers" && (
@@ -287,8 +287,8 @@ export function SelfServiceHub({
                 </div>
 
                 {/* Search & Governorate Filter Bar */}
-                <div className="mt-5 grid gap-3 sm:grid-cols-12">
-                  <div className="relative sm:col-span-7">
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-12">
+                  <div className="relative min-w-0 sm:col-span-7">
                     <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-ink/40" />
                     <input
                       type="text"
@@ -302,7 +302,7 @@ export function SelfServiceHub({
                       className="w-full rounded-xl border border-border bg-surface py-2.5 ps-10 pe-4 text-sm text-ink focus:border-metlife-blue focus:bg-white focus:outline-none"
                     />
                   </div>
-                  <div className="sm:col-span-5">
+                  <div className="min-w-0 sm:col-span-5">
                     <CustomSelect
                       value={governorate}
                       onChange={setGovernorate}
@@ -776,16 +776,16 @@ export function SelfServiceHub({
                   </div>
                 </div>
 
-                <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredForms.map((f) => (
                     <a
                       key={f.id}
                       href={f.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface/40 p-3.5 transition-all hover:border-metlife-blue hover:bg-white"
+                      className="group flex w-full min-w-0 items-center justify-between gap-3 rounded-xl border border-border bg-surface/40 p-3.5 transition-all hover:border-metlife-blue hover:bg-white"
                     >
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <span className="inline-block rounded bg-metlife-blue/10 px-1.5 py-0.5 text-[10px] font-bold text-metlife-deep uppercase">
                           {f.group} · {f.language}
                         </span>

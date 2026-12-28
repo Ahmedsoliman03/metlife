@@ -122,8 +122,8 @@ export default function WhoWeArePage() {
           </div>
 
           {/* Dedicated Support Channels */}
-          <div id="leadership" className="mt-10 grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-border bg-white p-6">
+          <div id="leadership" className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="min-w-0 rounded-2xl border border-border bg-white p-6">
               <p className="text-xs font-extrabold text-metlife-blue uppercase">
                 {locale === "ar" ? "دعم العملاء الأفراد" : "Individual Customer Support"}
               </p>
@@ -131,12 +131,12 @@ export default function WhoWeArePage() {
               <p className="mt-1 text-xs text-ink/65">
                 {locale === "ar" ? "الأحد–الخميس · 8:30 ص – 4:30 م" : "Sun–Thu · 08:30 AM – 04:30 PM"}
               </p>
-              <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-metlife-deep">
-                <Mail className="h-3.5 w-3.5" /> ClientSupport-Egypt@metlife.com
+              <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold break-all text-metlife-deep">
+                <Mail className="h-3.5 w-3.5 shrink-0" /> ClientSupport-Egypt@metlife.com
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-white p-6">
+            <div className="min-w-0 rounded-2xl border border-border bg-white p-6">
               <p className="text-xs font-extrabold text-metlife-teal uppercase">
                 {locale === "ar" ? "التأمين الطبي للشركات 24/7" : "Corporate Medical 24/7"}
               </p>
@@ -144,16 +144,16 @@ export default function WhoWeArePage() {
               <p className="mt-1 text-xs text-ink/65">
                 {locale === "ar" ? "متاح طوال اليوم 24/7" : "Available 24 hours / 7 days"}
               </p>
-              <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-metlife-deep">
-                <Mail className="h-3.5 w-3.5" /> EgyptCustomerServices@metlife.com
+              <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold break-all text-metlife-deep">
+                <Mail className="h-3.5 w-3.5 shrink-0" /> EgyptCustomerServices@metlife.com
               </p>
             </div>
 
-            <div id="careers" className="rounded-2xl border border-border bg-white p-6">
+            <div id="careers" className="min-w-0 rounded-2xl border border-border bg-white p-6">
               <p className="text-xs font-extrabold text-metlife-deep uppercase">
                 {locale === "ar" ? "الموافقات الطبية المسبقة" : "Medical Prior Approval"}
               </p>
-              <p id="stories" className="mt-2 text-base font-bold text-ink">
+              <p id="stories" className="mt-2 text-base font-bold break-all text-ink">
                 Approval.Requests@metlife.com
               </p>
               <p className="mt-1 text-xs text-ink/65">

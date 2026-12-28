@@ -85,7 +85,7 @@ export function CustomSelect({
   };
 
   return (
-    <div ref={rootRef} className={`relative ${className}`}>
+    <div ref={rootRef} className={`relative w-full min-w-0 ${className}`}>
       <button
         type="button"
         onClick={() => {
@@ -97,13 +97,13 @@ export function CustomSelect({
         aria-expanded={open}
         aria-controls={listboxId}
         aria-label={ariaLabel}
-        className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-start text-sm font-medium transition-all focus:outline-none ${
+        className={`flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-start text-sm font-medium transition-all focus:outline-none ${
           open
             ? "border-metlife-blue bg-white ring-2 ring-metlife-blue/15"
             : "border-border bg-surface text-ink hover:border-metlife-blue/50 hover:bg-white"
         }`}
       >
-        <span className="flex min-w-0 items-center gap-2">
+        <span className="flex min-w-0 flex-1 items-center gap-2">
           {icon && <span className="shrink-0 text-metlife-blue">{icon}</span>}
           <span
             className={`truncate ${

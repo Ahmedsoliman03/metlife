@@ -130,9 +130,9 @@ export function CoverageSimulator() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Controls Column */}
-          <div className="space-y-6 rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
+          <div className="min-w-0 space-y-6 rounded-3xl border border-border bg-white p-5 shadow-sm sm:p-8 lg:col-span-5">
             {/* Monthly Contribution Slider */}
             <div>
               <div className="flex items-center justify-between text-sm font-bold">
@@ -230,7 +230,7 @@ export function CoverageSimulator() {
           </div>
 
           {/* Live Results & SVG Chart Column */}
-          <div className="flex flex-col justify-between rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-border bg-white p-5 shadow-sm sm:p-8 lg:col-span-7">
             <div>
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl bg-surface p-4">
