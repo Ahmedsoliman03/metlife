@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 42" fill="none" role="img" aria-label="MetLife Egypt">
+  <defs>
+    <linearGradient id="ml-blue-w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38B6FF"/>
+      <stop offset="100%" stop-color="#007ABC"/>
+    </linearGradient>
+    <linearGradient id="ml-green-w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C6EB6E"/>
+      <stop offset="100%" stop-color="#A4CE4E"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 9.5C4 6.5 6.5 5 9.2 6.6L19 12.6V35.5H8.5C6 35.5 4 33.5 4 31V9.5Z" fill="url(#ml-blue-w)"/>
+  <path d="M34 9.5C34 6.5 31.5 5 28.8 6.6L19 12.6V35.5H29.5C32 35.5 34 33.5 34 31V9.5Z" fill="url(#ml-green-w)"/>
+  <text x="44" y="29" fill="#FFFFFF" font-family="'MetLifeCircular', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.03em">MetLife</text>
+</svg>
