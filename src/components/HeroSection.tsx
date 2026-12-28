@@ -30,11 +30,16 @@ export function HeroSection() {
 
   useEffect(() => {
     if (paused) return;
-    const id = setInterval(() => {
+    const id = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % t.heroSlides.length);
     }, 6500);
-    return () => clearInterval(id);
-  }, [paused, t.heroSlides.length]);
+    return () => clearTimeout(id);
+  }, [activeIndex, paused, t.heroSlides.length]);
+
+  const handleSelectSlide = (idx: number) => {
+    setActiveIndex(idx);
+    setPaused(true);
+  };
 
   const slide = t.heroSlides[activeIndex];
   const ArrowIcon = dir === "rtl" ? ArrowLeft : ArrowRight;
@@ -43,13 +48,13 @@ export function HeroSection() {
     <section className="relative overflow-hidden bg-ink text-white">
       {/* Background Image Layer with Crossfade */}
       <div className="absolute inset-0">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           <m.div
             key={slide.id}
-            initial={{ opacity: 0, scale: 1.04 }}
+            initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
             className="absolute inset-0"
           >
             <ResilientImage
@@ -81,7 +86,7 @@ export function HeroSection() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => handleSelectSlide(idx)}
                   className={`relative rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-colors sm:text-sm ${
                     active ? "text-ink" : "text-white/80 hover:text-white"
                   }`}
@@ -118,10 +123,10 @@ export function HeroSection() {
             <AnimatePresence mode="wait">
               <m.div
                 key={slide.id + locale}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
               >
                 <div className="inline-flex items-center gap-2 rounded-full border border-metlife-green/40 bg-metlife-green/15 px-3.5 py-1 text-xs font-bold text-metlife-green backdrop-blur-sm">
                   <ShieldCheck className="h-3.5 w-3.5" />
